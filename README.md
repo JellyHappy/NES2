@@ -14,6 +14,10 @@ Eight original arcade games for a fictional Nintendo Entertainment System 2. The
 
 The older NES2.zip contains the v1 source.
 
+## Cartridge loader
+
+Choose **Load Content** and select an uncompressed `.n2rom`. The core validates the cartridge before starting it. Recognized disc images trigger **Discs arent supported**. Some frontends filter unsupported files before the core receives them, so they may show their own message instead.
+
 ## Play in Windows RetroArch
 
 These instructions apply to a locally built core and 64-bit RetroArch. The source archive contains no prebuilt DLL.
