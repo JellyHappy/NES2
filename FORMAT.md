@@ -82,7 +82,7 @@ The original source is `firmware/boot.json`. Build it with `python3 tools/pack.p
 | 92 | 8 | Reserved |
 | 100 | 272 | 34×8 logo, row-major. Bytes 0, 1, 2 represent transparent, ivory and palette color 0. JSON uses dot, 1, 2 |
 | 372 | 32 | Eight instructions, each [frame, opcode, argument, 0] |
-| 404 | 108 | Reserved |
+| 404 | 108 | Unsupported media message, null-padded printable ASCII. All zeros select the built-in fallback for older firmware. |
 
 Each opcode occurs once. Frame numbers increase strictly. The logo runs first on frame 1. Launch runs last on frame 60–240. The boot program cannot branch, open files or call native code. Start, A or B during boot executes any remaining diagnostics before handing off.
 

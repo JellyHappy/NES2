@@ -16,7 +16,9 @@ The older NES2.zip contains the v1 source.
 
 ## Cartridge loader
 
-Choose **Load Content** and select an uncompressed `.n2rom`. The core validates the cartridge before starting it. Recognized disc images trigger **Discs arent supported**. Some frontends filter unsupported files before the core receives them, so they may show their own message instead.
+Use the updated core with this BIOS. Older DLLs reject the new BIOS message field. Save states are tied to the BIOS checksum. Keep nes2_bios.bin in System/BIOS and never select it as game content.
+
+Choose **Load Content** and select an uncompressed `.n2rom`. The core validates the cartridge before starting it. Disc images, .bin files and other non-N2ROM extensions trigger **Discs or other cartridges arent supported**. Some frontends filter unsupported files before the core receives them, so they may show their own message instead.
 
 ## Play in Windows RetroArch
 
