@@ -1,21 +1,30 @@
-# NES 2 · Libretro core 2.0
+# NES 2 · Libretro core 3.0
 
 **Unofficial Fan-Made Concept**
 
 > [!WARNING]
-> **Security review only. Do not run the Windows DLL.** See the [unresolved antivirus report and checksums](review/README.md).
+> **Security review only. Do not run this Windows DLL.** See the [reported alert and checksums](review/README.md).
 
-Eight original arcade games for a fictional Nintendo Entertainment System 2. The separate BIOS, games, pixel art and music were created for this project. No Nintendo firmware or commercial game ROMs are needed or supported. Nintendo has no affiliation with this project. NES 2 here is unrelated to the NES 2.0 ROM header standard.
+Sixteen original arcade games for a fictional Nintendo Entertainment System 2. The separate BIOS, games, pixel art and music were created for this project. No Nintendo firmware or commercial game ROMs are needed or supported. Nintendo has no affiliation with this project. NES 2 here is unrelated to the NES 2.0 ROM header standard.
 
 ## Downloads
 
-**Windows build withdrawn pending review of a reported antivirus alert. Keep flagged files quarantined.**
+> [!WARNING]
+> The earlier Windows antivirus report is unresolved. Keep flagged files quarantined. The public downloads below contain no prebuilt Windows core.
 
-- [Source ZIP](https://github.com/JellyHappy/NES2/raw/refs/heads/main/NES2-2.0-Source.zip)
-- [BIOS only](https://github.com/JellyHappy/NES2/raw/refs/heads/main/nes2_bios.bin)
-- [Gameplay screenshots](NES2-2.0-Screens.png)
+- [Source, BIOS, 16 cartridges and tests](https://github.com/JellyHappy/NES2/raw/refs/heads/main/NES2-3.0-Source.zip)
+- [16 cartridges only](https://github.com/JellyHappy/NES2/raw/refs/heads/main/NES2-3.0-Games.zip)
+- [Original BIOS](https://github.com/JellyHappy/NES2/raw/refs/heads/main/nes2_bios.bin)
+- [Gameplay video with audio · 1m 35s](https://github.com/JellyHappy/NES2/raw/refs/heads/main/NES2-3.0-Preview.mp4)
+- [Title screens](NES2-3.0-Titles.png) · [Test results](TESTING.md)
 
-The older NES2.zip contains the v1 source.
+![All sixteen games in library order](NES2-3.0-Screens.png)
+
+## Browse the 16 games
+
+Start without content to open the BIOS library. The D-pad and L/R browse one game at a time. X or Y jumps between pages. Highlight a game to watch a four-second loop of actual gameplay. The preview uses recorded inputs in a separate simulation, so it cannot change a live game.
+
+Press A or Start for the title screen. In games 9–16, X advances the stage selector and Y goes back. Each has three stages available immediately. Use Left/Right for player count where supported. Start begins play. The 3.0 core supplies the expanded menu and checks all sixteen cartridges with the existing BIOS. The original eight cartridges are unchanged.
 
 ## Cartridge loader
 
@@ -25,28 +34,28 @@ Choose **Load Content** and select an uncompressed `.n2rom`. The core validates 
 
 ## Play in Windows RetroArch
 
-These instructions apply to a locally built core and 64-bit RetroArch. The source archive contains no prebuilt DLL.
+These paths describe a local 64-bit build. The source ZIP contains no Windows DLL.
 
 1. Open **Settings → Directory** in RetroArch and note **Cores**, **Core Info**, and **System/BIOS**. Close RetroArch before replacing an older build.
 2. Copy these three files to the matching directories. Put the BIOS directly in the configured system directory and keep the exact filename.
 3. Restart RetroArch. Select **Load Core → NES 2 - Unofficial Fan-Made Concept → Start Core**. After the 1.8-second boot check the library opens. To shorten the animation press Start, A or B. All remaining self-tests still run.
 4. Use the D-pad or L/R to browse. Press A or Start to open a title. For multiplayer choose the player count with Left/Right. Press A or Start again to play. B returns to the library.
 
-| File in the Windows package | RetroArch directory |
+| File | RetroArch directory |
 | --- | --- |
 | `cores/nes2_libretro.dll` | Cores |
 | `info/nes2_libretro.info` | Core Info |
 | `system/nes2_bios.bin` | System/BIOS |
 
-**Direct cartridge launch.** Keep `games/` anywhere you like. Select **Load Content**, choose a single uncompressed `.n2rom` and select the NES 2 core. Boot goes to that cartridge’s title. B opens the library with that game in its engine slot. Start Core with no content uses a built-in copy of each of the eight cartridges, so it works without scanning any folders. Both methods require the external BIOS.
+**Direct cartridge launch.** Keep `games/` anywhere you like. Select **Load Content**, choose a single uncompressed `.n2rom` and select the NES 2 core. Boot goes to that cartridge’s title. B opens the library with that game in its engine slot. Start Core with no content uses a built-in copy of each of the sixteen cartridges, so it works without scanning any folders. Both methods require the external BIOS.
 
 **Security.** This is an unsigned fan build. A Windows warning was reported for an earlier package and the exact detection remains unknown. Leave any flagged file quarantined and keep security protections enabled. A source edition is included separately for inspection. See `TESTING.md` for the extent of the checks performed.
 
 ## Play and save
 
-Player 1 handles menus. Start or Select pauses. Start or B resumes. In pause, use Up/Down and A to resume, restart the challenge, or open the library. Select from pause also returns to the library. From a result screen, Start plays again and Select returns to the library. Y duplicates B during play.
+Player 1 handles menus. Start or Select pauses. Start or B resumes. In pause, use Up/Down and A to resume, restart the challenge, or open the library. Select from pause also returns to the library. From results, Start retries the stage or advances after a win. Select returns to the library.
 
-Use **Quick Menu → Save State** and **Load State**. States include the active game, players, random sequence, music, timers, boot progress, menu position and previous inputs. Use the same core release, architecture, BIOS and launch method. Different cartridge contents and old 1.0 states are rejected. The no-content library shares one set of slots. Use separate slots for different games or launch cartridges individually. No separate battery save is needed.
+Use **Quick Menu → Save State** and **Load State**. States include the active game, players, random sequence, music, timers, boot progress, menu position and previous inputs. Use the same core release, architecture, BIOS and launch method. Different cartridge contents and states from previous core versions are rejected. The no-content library shares one set of slots. Use separate slots for different games or launch cartridges individually. No separate battery save is needed.
 
 | Game | Players | Objective and controls |
 | --- | --- | --- |
@@ -58,6 +67,14 @@ Use **Quick Menu → Save State** and **Load State**. States include the active 
 | Robot Ranger | 1 | Reach the foundry reactor and deplete its meter before the 90-second deadline. A jumps, holding B fires continuously, and X releases a shockwave when charged. |
 | Mystic Garden | 1 | Explore the paths around the ponds and trees. Walk over red berries, then press A beside a creature to share. Hold B to run. X highlights the nearest missing friend. Find all six. |
 | Mega Maze Challenge | 1–4 | Use the D-pad to follow the corridors. A dashes and B points to the nearest gem. Collect eight gems in 50 seconds solo. With friends, race to eight or lead at 75 seconds. Equal scores can draw. A replay generates a fresh layout. |
+| Moonlight Delivery | 1 | Jump with A and jump again in midair. Land beside each golden mailbox and hold B to deliver. Reach the END flag. |
+| Deep-Sea Dynamo | 1 | Swim with the D-pad. Hold A to send sonar rings that stun jellyfish. Use B to jet toward the pearls. |
+| Clockwork Castle | 1 | Stand near a gear and tap A. That lamp and its immediate neighbors flip together. Light every lamp. B resets the puzzle. |
+| Comet Kart Grand Prix | 1–2 | Hold A for gas, steer with Left/Right, brake with B and boost with X when the gold meter fills. Avoid meteors on the 1, 2 and 3 km tracks. Play against the CPU or P2. |
+| Wildwood Quest | 1 | Spin with A beside each tree to turn its crown gold. The spin clears thorns temporarily. Dash with B and return to HOME at lower left. |
+| Boulder Bashers | 1–2 | Move with the D-pad and hold A to dig in that direction. B blasts nearby rock. Each miner has a separate cooldown. Walk onto gems to fill the shared total. |
+| Neon Ninja Sprint | 1 | Pass through every pink gate before the sweep catches up. A double jumps, B dashes and Y sprints. Land on the last roof. |
+| Sky Harbor Heroes | 1 | Fly with the D-pad and hold A to clear 16, 20 or 24 storm drones. B rolls through danger. Keep moving to protect your hearts. |
 
 ## RetroPad and Xbox prompts
 
@@ -103,7 +120,7 @@ The compiled `nes2_libretro.dll` appears next to the Makefile. Copy it to the fr
 
 **Rebuild only the BIOS.** Edit `firmware/boot.json`, then run `python3 tools/pack.py bios` to write `system/nes2_bios.bin`. On Windows use `python` or `py -3` instead of `python3`. The image holds the original logo, color bands, system name, diagnostic program and boot timing. No DLL rebuild is needed for a compatible firmware change.
 
-**Rebuild games.** Edit the JSON files in `cartridges/`, then run `python3 tools/pack.py games`. This writes the eight individual cartridges to `games/` and the embedded library to `src/catalog.inc`. Rebuild the core to update its built-in library. Directly loaded cartridges work without recompiling. See [FORMAT.md](FORMAT.md) for the byte layouts and a one-goal soccer example.
+**Rebuild games.** Edit the JSON files in `cartridges/`, then run `python3 tools/pack.py games`. This writes the sixteen individual cartridges to `games/` and the embedded library to `src/catalog.inc`. Rebuild the core to update its built-in library. Directly loaded cartridges work without recompiling. See [FORMAT.md](FORMAT.md) for the byte layouts and a one-goal soccer example.
 
 ## Troubleshooting
 

@@ -18,4 +18,4 @@ firmware_count = 1
 firmware0_desc = "Original NES 2 BIOS (Unofficial Fan-Made Concept)"
 firmware0_path = "nes2_bios.bin"
 firmware0_opt = "false"
-description = "Unofficial Fan-Made Concept. Eight original games for a fictional system. Start without content for the library, or load an included .n2rom cartridge. Requires nes2_bios.bin."
+description = "Unofficial Fan-Made Concept. Sixteen original games for a fictional system. Start without content for the library, or load an included .n2rom cartridge. Requires nes2_bios.bin."
