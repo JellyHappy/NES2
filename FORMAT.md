@@ -2,7 +2,7 @@
 
 **Unofficial Fan-Made Concept**
 
-The two image types are original to this fictional console. The core interprets a small boot program from the BIOS and loads game data into one of eight gameplay engines. A cartridge can change the rules, layout, music and artwork within its engine. Adding a new engine requires a change to the core. No image contains host executable code.
+The two image types are original to this fictional console. The core interprets a small boot program from the BIOS and loads game data into one of sixteen gameplay engines. A cartridge can change the rules, layout, music and artwork within its engine. Adding a new engine requires a change to the core. No image contains host executable code.
 
 ## Build your own cartridge
 
@@ -36,12 +36,12 @@ CRC-32 checks for damage. It does not authenticate a publisher.
 
 | Offset | Bytes | Contents |
 | --- | --- | --- |
-| 48 | 24 | Library name, up to 19 visible characters |
+| 48 | 24 | Library name, up to 21 visible characters |
 | 72, 84 | 12 each | Two title lines, up to 11 characters each |
 | 96 | 24 | Genre |
 | 120, 152 | 32 each | Two objective lines |
 | 184 | 48 | Controls. `@A`, `@B`, `@X`, `@Y` expand to the selected face labels |
-| 232 | 1 | Engine index 0–7 |
+| 232 | 1 | Engine index 0–15 |
 | 233 | 1 | Maximum port count, determined by engine |
 | 234 | 1 | Frames per melody step, 4–16 |
 | 235 | 1 | Number of level records |
@@ -69,6 +69,23 @@ Coordinates are in world pixels, with positive X to the right and positive Y dow
 | 6 · grove | 1 | Creatures required 1–6, friendship radius 12–64 | 36 rows of [x, y, 0, 0] comprising 4 ponds, 14 trees, 12 berries and 6 creatures |
 | 7 · maze | 4 | Gem goal 1–9, solo seconds and versus seconds 1–99, gems 9–80, loop divisor 1–100, dash cooldown and dash duration 1–255 frames | None. The maze is generated from the simulation seed. Higher loop divisors yield fewer shortcuts |
 
+### Engines 8–15
+
+Each has one rule byte for starting hearts (1–6, ignored in non-health modes) and three stage records. Each record holds [layout seed 1–99, seconds 20–240, objective count 1–6, pace 1–4]. The seed controls positions or scenery. Pace affects rooftop spacing, enemies, rock hardness or CPU speed where applicable. The goal sets the number of objects, lamps, gates, kilometres or groups of four drones.
+
+| ID | Engine | Ports | Goal |
+| --- | --- | --- | --- |
+| 8 | roofs | 1 | Mailboxes |
+| 9 | reef | 1 | Pearls |
+| 10 | gears | 1 | Lamps |
+| 11 | comet | 2 | Kilometres |
+| 12 | woods | 1 | Tree spirits |
+| 13 | mine | 2 | Shared gems |
+| 14 | neon | 1 | Gates |
+| 15 | harbor | 1 | Groups of four drones |
+
+### Original platform and map limits
+
 Platforms are [x, y, width, phase] with width at least 8, x + width within the map, and y in 44–200. Phase 0 is permanent. Caves also allow 1 for mint and 2 for pink. Caves are 384 pixels wide. The first platform is the spawn. The first five platforms in orbit and foundry are checkpoints. For islands and grove the position bounds are x 14–754 and y 35–417.
 
 ## Boot firmware · 512 bytes
@@ -94,7 +111,7 @@ Each opcode occurs once. Frame numbers increase strictly. The logo runs first on
 | 4 | ram | Write and read complementary patterns in the virtual effect memory using the argument as seed |
 | 5 | video | Draw a test frame and check corner and center colors using the argument as a gray value |
 | 6 | audio | Render a test tone to a temporary buffer, verify both signal polarities and restore mixer state |
-| 7 | rom | Check the eight decoded cartridge slots against their load-time checksums |
+| 7 | rom | Check the sixteen decoded cartridge slots against their load-time checksums |
 | 8 | launch | Enter the library or the inserted cartridge title |
 
 Unused arguments should be zero. The loader validates the firmware before interpreting it. A diagnostic failure halts on the affected check. These checks cover the fictional device inside the core. They cannot diagnose a PC's RAM, display or speakers.
