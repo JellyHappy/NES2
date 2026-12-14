@@ -2,6 +2,9 @@
 
 **Unofficial Fan-Made Concept**
 
+> [!WARNING]
+> **Security review only. Do not run the Windows DLL.** See the [unresolved antivirus report and checksums](review/README.md).
+
 Eight original arcade games for a fictional Nintendo Entertainment System 2. The separate BIOS, games, pixel art and music were created for this project. No Nintendo firmware or commercial game ROMs are needed or supported. Nintendo has no affiliation with this project. NES 2 here is unrelated to the NES 2.0 ROM header standard.
 
 ## Downloads
