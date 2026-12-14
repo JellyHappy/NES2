@@ -6,7 +6,8 @@ Eight original arcade games for a fictional Nintendo Entertainment System 2. The
 
 ## Downloads
 
-- [Windows x64 ZIP with DLL, BIOS and eight games](https://github.com/JellyHappy/NES2/raw/refs/heads/main/NES2-2.0-Win64.zip)
+**Windows build withdrawn pending review of a reported antivirus alert. Keep flagged files quarantined.**
+
 - [Source ZIP](https://github.com/JellyHappy/NES2/raw/refs/heads/main/NES2-2.0-Source.zip)
 - [BIOS only](https://github.com/JellyHappy/NES2/raw/refs/heads/main/nes2_bios.bin)
 - [Gameplay screenshots](NES2-2.0-Screens.png)
@@ -15,7 +16,7 @@ The older NES2.zip contains the v1 source.
 
 ## Play in Windows RetroArch
 
-Use the Windows x86-64 build of RetroArch. Extract the full ZIP. The source edition omits the DLL and provides the same build inputs.
+These instructions apply to a locally built core and 64-bit RetroArch. The source archive contains no prebuilt DLL.
 
 1. Open **Settings → Directory** in RetroArch and note **Cores**, **Core Info**, and **System/BIOS**. Close RetroArch before replacing an older build.
 2. Copy these three files to the matching directories. Put the BIOS directly in the configured system directory and keep the exact filename.
